@@ -1,6 +1,6 @@
 version: 2
 models:
-  - name: orders_contracted
+  - name: contracted_orders_d11
     config:
       contract:
         enforced: true
