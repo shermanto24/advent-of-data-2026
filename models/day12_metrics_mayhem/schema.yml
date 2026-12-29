@@ -1,0 +1,70 @@
+models:
+  # Time spine table is needed for semantic modeling
+  - name: time_spine_daily
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+
+semantic_models:
+  - name: metrics_revenue_d12
+    model: ref('fct_sales_d12')
+
+    # Defines date column to be used for time grain
+    defaults:
+      agg_time_dimension: sale_date 
+
+    # Defines keys (IDs) used to identify rows & join to other semantic models
+    entities:
+      - name: sale_id
+        type: primary
+      # If we had a customers table:
+      # - name: customer_id
+      #   type: foreign
+
+    # Defines columns to group/filter/slice by
+    # Not included here, but type: categorical is also common
+    dimensions:
+      - name: sale_date
+        type: time  # Enables time-grain flexibility
+        type_params:
+          time_granularity: day # Specifies finest grain in data. We do not change time grain here
+
+    # Defines aggregations on columns
+    # These are done internally and the names here are referenced in metrics.
+    # Easier to read if they have different names from the ones in metrics,
+    # but works even if they don't.
+    measures:
+      - name: revenue
+        agg: sum
+        expr: quantity * unit_price
+      - name: sales_count
+        agg: count
+        expr: sale_id
+      - name: unique_customers
+        agg: count_distinct
+        expr: customer_id
+
+# Public-facing KPIs
+metrics:
+  - name: total_revenue
+    type: simple  # No division
+    type_params:
+      measure: revenue
+
+  - name: orders_count
+    type: simple
+    type_params:
+      measure: sales_count
+
+  - name: avg_order_value
+    type: ratio   # Uses division
+    type_params:
+      numerator: total_revenue
+      denominator: orders_count
+
+  - name: unique_customers
+    type: simple
+    type_params:
+      measure: unique_customers
