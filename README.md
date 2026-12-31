@@ -2,7 +2,7 @@
 
 **14 Days of Real-World Data Engineering Challenges with dbt + DuckDB**
 
-Learn data engineering by fixing the same problems you'll face in production.
+This repository contains my solutions to [DataRecce's Advent of Data](https://github.com/DataRecce/advent-of-data), which are located in the [models](https://github.com/shermanto24/advent-of-data-2026/tree/main/models) folder. The original solutions can be found in the [solutions](https://github.com/shermanto24/advent-of-data-2026/tree/main/solutions) folder.
 
 ## Quick Start
 
@@ -47,8 +47,8 @@ dbt test --select day01
 ```
 advent-of-data/
 ├── docs/           # Challenge descriptions
-├── seeds/          # Raw data per day
-├── models/         # Your solutions go here
+├── seeds/          # Raw data for each day
+├── models/         # My solutions
 ├── solutions/      # Reference solutions
 ├── tests/          # Custom tests
 └── macros/         # Reusable SQL
