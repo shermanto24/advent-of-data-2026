@@ -19,10 +19,10 @@ Check `seeds/day14/` - a tangled mess of:
 - Duplicated transformations
 
 ## Success Criteria
-- [ ] Clean layer separation (stg_, int_, fct_, dim_)
+- [X] Clean layer separation (stg_, int_, fct_, dim_)
 - [ ] All columns documented
 - [ ] Tests on all primary keys
-- [ ] Output matches legacy exactly
+- [X] Output matches legacy exactly
 
 ## Commands
 ```bash

@@ -1,0 +1,62 @@
+models:
+  # Staging
+  - name: stg_orders_d14
+    description: "One row per order with updated column names. Source is legacy_raw_data."
+    columns:
+      - name: order_id
+        description: "Primary key for orders."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Name of customer."
+      - name: product_name
+        description: "Name of product."
+      - name: quantity
+        description: "Number of specified product in order."
+      - name: unit_price
+        description: "Price of specified product (1 unit)."
+      - name: order_date
+        description: "Date order was placed."
+      - name: status
+        description: "Describes current state of order. Can be completed, pending, cancelled, or unknown."
+    
+  # Intermediate
+  - name: int_orders_enriched_d14
+    description: "One row per order. Adds order total to staged orders."
+    columns:
+      - name: order_id
+        description: "Primary key for orders."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Name of customer."
+      - name: product_name
+        description: "Name of product."
+      - name: quantity
+        description: "Number of specified product in order."
+      - name: unit_price
+        description: "Price of specified product (1 unit)."
+      - name: order_total
+        description: "Unit price multiplied by quantity. Computes total cost of order."
+      - name: order_date
+        description: "Date order was placed."
+      - name: status
+        description: "Describes current state of order. Can be completed, pending, cancelled, or unknown."
+
+  # Marts
+  - name: fct_daily_sales_d14
+    description: "One row per day. Calculates number of orders, number of customers, and total revenue per order date."
+    columns:
+      - name: order_date
+        description: "Primary key for daily sales."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_count
+        description: "Number of orders placed on specified date."
+      - name: customer_count
+        description: "Number of customers that placed orders on specified date."
+      - name: total_revenue
+        description: "Sum of revenue across all orders on specified date."

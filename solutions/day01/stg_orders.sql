@@ -9,7 +9,7 @@ legacy as (
         coalesce(nullif(split_part(raw_data, ',', 3), '')::decimal(10,2), 0) as amount,
         split_part(raw_data, ',', 4)::date as order_date,
         'legacy' as source_format
-    from raw where raw_data not like '{%'
+    from raw where left(raw_data, 1) != '{'
 ),
 json_records as (
     select
@@ -18,6 +18,6 @@ json_records as (
         coalesce(json_extract(raw_data, '$.amount')::decimal(10,2), 0) as amount,
         json_extract_string(raw_data, '$.timestamp')::date as order_date,
         'json_v2' as source_format
-    from raw where raw_data like '{%'
+    from raw where left(raw_data, 1) = '{'
 )
 select * from legacy union all select * from json_records
