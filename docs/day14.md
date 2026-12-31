@@ -19,9 +19,9 @@ Check `seeds/day14/` - a tangled mess of:
 - Duplicated transformations
 
 ## Success Criteria
-- [X] Clean layer separation (stg_, int_, fct_, dim_)
-- [ ] All columns documented
-- [ ] Tests on all primary keys
+- [X] Clean layer separation (`stg_`, `int_`, `fct_`, `dim_`)
+- [X] All columns documented
+- [X] Tests on all primary keys
 - [X] Output matches legacy exactly
 
 ## Commands
